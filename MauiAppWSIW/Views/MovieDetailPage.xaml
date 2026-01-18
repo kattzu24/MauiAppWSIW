@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiAppWSIW.ViewModels"
+             xmlns:models="clr-namespace:MauiAppWSIW.Models"
+             x:Class="MauiAppWSIW.Views.MovieDetailPage"
+             x:DataType="viewmodels:MovieDetailViewModel"
+             Title="Detaljer"
+             BackgroundColor="{StaticResource AppBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}"
+                             Spacing="14">
+
+            <Label Text="← Tillbaka"
+                   FontFamily="InterSemiBold"
+                   FontSize="16"
+                   TextColor="{StaticResource TextPrimary}"
+                   Margin="0,0,0,4">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding GoBackCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+
+            <!--  Titel -->
+            <Label Text="{Binding Movie.Title}"
+                   Style="{StaticResource H1}" />
+
+            <!-- Info chips -->
+            <HorizontalStackLayout Spacing="10">
+                <Frame Style="{StaticResource PillStyle}">
+                    <Label Text="{Binding Movie.VoteAverage, StringFormat='⭐ {0:F1}'}"
+                           Style="{StaticResource PillText}" />
+                </Frame>
+
+                <Frame Style="{StaticResource PillStyle}">
+                    <Label Text="{Binding Movie.ReleaseDate, StringFormat='Premiär: {0}'}"
+                           Style="{StaticResource PillText}" />
+                </Frame>
+            </HorizontalStackLayout>
+
+            <!-- Poster -->
+            <Frame Style="{StaticResource CardFrameStyle}"
+                   Padding="0"
+                   CornerRadius="20">
+
+                <Image Aspect="AspectFill"
+                       HeightRequest="380">
+                    <Image.Source>
+                        <UriImageSource Uri="{Binding Movie.UrlToImage}"
+                                        CachingEnabled="True"
+                                        CacheValidity="7.00:00:00" />
+                    </Image.Source>
+                </Image>
+
+            </Frame>
+
+            <!--  Beskrivning -->
+            <Frame Style="{StaticResource CardFrameStyle}"
+                   Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Beskrivning"
+                           Style="{StaticResource SectionTitle}" />
+
+                    <Label Text="{Binding Movie.Description}"
+                           Style="{StaticResource Body}"
+                           LineBreakMode="WordWrap" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Skådespelare  -->
+            <Frame Style="{StaticResource CardFrameStyle}"
+                   Padding="16">
+                <VerticalStackLayout Spacing="10">
+
+                    <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                        <Label Text="Skådespelare"
+                               Style="{StaticResource SectionTitle}" />
+
+                        <ActivityIndicator Grid.Column="1"
+                                           IsRunning="{Binding IsCastLoading}"
+                                           IsVisible="{Binding IsCastLoading}"
+                                           VerticalOptions="Center" />
+                    </Grid>
+
+                    <CollectionView ItemsSource="{Binding Cast}"
+                                    ItemsLayout="HorizontalList"
+                                    HeightRequest="170"
+                                    SelectionMode="None">
+
+                        <CollectionView.EmptyView>
+                            <Label Text="Inga skådespelare att visa."
+                                   Style="{StaticResource BodyMuted}" />
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:CastMember">
+                                <VerticalStackLayout WidthRequest="110"
+                                                     Spacing="6"
+                                                     Margin="0,0,12,0">
+
+                                    <!-- Avatar -->
+                                    <Frame Padding="0"
+                                           CornerRadius="999"
+                                           HeightRequest="86"
+                                           WidthRequest="86"
+                                           HasShadow="False"
+                                           BorderColor="{StaticResource Outline}"
+                                           BackgroundColor="{StaticResource Surface2}"
+                                           HorizontalOptions="Center">
+
+                                        <Image Aspect="AspectFill">
+                                            <Image.Source>
+                                                <UriImageSource Uri="{Binding ProfilePath}"
+                                                                CachingEnabled="True"
+                                                                CacheValidity="7.00:00:00" />
+                                            </Image.Source>
+                                        </Image>
+                                    </Frame>
+
+                                    <Label Text="{Binding Name}"
+                                           FontFamily="InterSemiBold"
+                                           FontSize="13"
+                                           TextColor="{StaticResource TextPrimary}"
+                                           LineBreakMode="TailTruncation"
+                                           MaxLines="2" />
+
+                                    <Label Text="{Binding Character}"
+                                           Style="{StaticResource BodyMuted}"
+                                           FontSize="12"
+                                           LineBreakMode="TailTruncation"
+                                           MaxLines="2"
+                                           Opacity="0.9" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+
+            <BoxView HeightRequest="6" Opacity="0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

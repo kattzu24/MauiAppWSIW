@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MauiAppWSIW.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MauiAppWSIW"
+    xmlns:views="clr-namespace:MauiAppWSIW.Views"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.NavBarIsVisible="False"
+    Title="Vad ska jag titta på?"
+>
+    <TabBar>
+
+        <Tab Title="Hem" Route="hem">
+            <Tab.Icon>
+                <FontImageSource FontFamily="MaterialIcons" Glyph="&#xE88A;" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate local:MainPage}" Route="MainPage" />
+        </Tab>
+
+        <Tab Title="Genrer" Route="genrer">
+            <Tab.Icon>
+                <FontImageSource FontFamily="MaterialIcons" Glyph="&#xE8EF;" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate views:GenrePage}" Route="GenrePage" />
+        </Tab>
+
+        <Tab Title="Högst betyg" Route="hogstbetyg">
+            <Tab.Icon>
+                <FontImageSource FontFamily="MaterialIcons" Glyph="&#xE838;" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate views:TopRatedMoviesPage}" Route="TopRatedMoviesPage" />
+        </Tab>
+
+        <Tab Title="Sök" Route="sok">
+            <Tab.Icon>
+                <FontImageSource FontFamily="MaterialIcons" Glyph="&#xE8B6;" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate views:SearchPage}" Route="SearchPage" />
+        </Tab>
+
+    </TabBar>
+
+</Shell>

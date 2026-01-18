@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiAppWSIW.ViewModels"
+             xmlns:models="clr-namespace:MauiAppWSIW.Models"
+             x:Class="MauiAppWSIW.Views.GenreMoviePage"
+             x:DataType="viewmodels:GenreMovieViewModel"
+             Title="{Binding GenreName}"
+             BackgroundColor="{StaticResource AppBackground}">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*"
+          Padding="{StaticResource PagePadding}"
+          RowSpacing="14">
+
+
+        <Grid Grid.Row="0">
+            <Frame Padding="0"
+                   CornerRadius="22"
+                   HasShadow="False"
+                   BackgroundColor="Transparent">
+
+                <Frame.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#7C3AED" Offset="0.0" />
+                        <GradientStop Color="#22C55E" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Frame.Background>
+
+                <Frame Margin="2"
+                       CornerRadius="20"
+                       BackgroundColor="{StaticResource Surface}"
+                       HasShadow="False"
+                       Padding="16">
+
+                    <Grid ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="12"
+                          VerticalOptions="Center">
+
+                        <!-- Back -->
+                        <Frame WidthRequest="44"
+                               HeightRequest="44"
+                               CornerRadius="14"
+                               Padding="0"
+                               HasShadow="False"
+                               BackgroundColor="{StaticResource Surface2}"
+                               BorderColor="{StaticResource Outline}"
+                               VerticalOptions="Center">
+
+                            <Image>
+                                <Image.Source>
+                                    <FontImageSource FontFamily="MaterialIcons"
+                                                     Glyph="&#xE5CB;"
+                                                     Size="22"
+                                                     Color="{StaticResource TextPrimary}" />
+                                </Image.Source>
+                            </Image>
+
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding GoBackCommand}" />
+                            </Frame.GestureRecognizers>
+                        </Frame>
+
+                        <!-- Title -->
+                        <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                            <Label Text="{Binding GenreName}"
+                                   Style="{StaticResource H1}"
+                                    FontSize="40"/>
+
+                            <Label Text="Filmer i vald genre"
+                                   Style="{StaticResource BodyMuted}"
+                                   FontSize="17"
+                                   Opacity="0.9" />
+                        </VerticalStackLayout>
+
+                        <!-- Accent-dot -->
+                        <Frame Grid.Column="2"
+                               WidthRequest="10"
+                               HeightRequest="10"
+                               CornerRadius="999"
+                               BackgroundColor="{StaticResource Accent}"
+                               HasShadow="False"
+                               VerticalOptions="Center"
+                               Margin="12,0,0,0" />
+                    </Grid>
+
+                </Frame>
+            </Frame>
+        </Grid>
+
+        <!-- Loading -->
+        <ActivityIndicator Grid.Row="1"
+                           IsRunning="{Binding IsLoading}"
+                           IsVisible="{Binding IsLoading}"
+                           HorizontalOptions="Center"
+                           Margin="0,6" />
+
+        <!-- Error -->
+        <Frame Grid.Row="2"
+               Style="{StaticResource ErrorFrameStyle}"
+               IsVisible="{Binding HasError}"
+               Margin="0,0,0,2">
+            <Label Text="{Binding ErrorMessage}"
+                   Style="{StaticResource ErrorTextStyle}" />
+        </Frame>
+
+        <!-- Movies list -->
+        <CollectionView Grid.Row="3"
+                        ItemsSource="{Binding Movies}"
+                        SelectionMode="None"
+                        RemainingItemsThreshold="4"
+                        RemainingItemsThresholdReachedCommand="{Binding LoadMoreMoviesCommand}">
+
+            <CollectionView.EmptyView>
+                <Frame Style="{StaticResource CardFrameStyle}" Padding="18">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Inga filmer hittades"
+                               Style="{StaticResource CardTitle}" />
+                        <Label Text="Testa en annan genre eller försök igen senare."
+                               Style="{StaticResource BodyMuted}" />
+                    </VerticalStackLayout>
+                </Frame>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Movie">
+                    <Frame Style="{StaticResource CardFrameStyle}"
+                           Margin="0,0,0,12"
+                           Padding="12">
+
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                                  Path=BindingContext.OpenDetailsCommand}"
+                                CommandParameter="{Binding .}" />
+                        </Frame.GestureRecognizers>
+
+                        <Grid ColumnDefinitions="72,*"
+                              ColumnSpacing="12">
+
+                            <!-- Poster -->
+                            <Frame Style="{StaticResource PosterFrameStyle}">
+                                <Image Aspect="AspectFill">
+                                    <Image.Source>
+                                        <UriImageSource Uri="{Binding UrlToImage}"
+                                                        CachingEnabled="True"
+                                                        CacheValidity="7.00:00:00" />
+                                    </Image.Source>
+                                </Image>
+                            </Frame>
+
+                            <!-- Text -->
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="7"
+                                                 VerticalOptions="Center">
+
+                                <Label Text="{Binding Title}"
+                                       Style="{StaticResource MovieTitle}"
+                                       FontSize="20"
+                                       FontAttributes="Bold"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="2" />
+
+                                <Label Text="{Binding GenresString}"
+                                       Style="{StaticResource MovieMeta}"
+                                       FontSize="13"
+                                       Opacity="0.75"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="1" />
+
+                                <!-- Rating + Release -->
+                                <HorizontalStackLayout Spacing="12"
+                                                       VerticalOptions="Center"
+                                                       Margin="0,2,0,0">
+
+                                    <HorizontalStackLayout Spacing="5" VerticalOptions="Center">
+                                        <Label Text="⭐"
+                                               FontSize="15"
+                                               TextColor="{StaticResource TextSecondary}"
+                                               Opacity="0.9" />
+                                        <Label Text="{Binding VoteAverage, StringFormat='{0:F1}'}"
+                                               Style="{StaticResource MovieMeta}"
+                                               FontSize="15"
+                                               FontAttributes="Bold" />
+                                    </HorizontalStackLayout>
+
+                                    <Label Text="•"
+                                           FontSize="15"
+                                           TextColor="{StaticResource TextSecondary}"
+                                           Opacity="0.7"
+                                           VerticalOptions="Center"/>
+
+                                    <Label Text="{Binding ReleaseDate}"
+                                           Style="{StaticResource MovieMeta}"
+                                           FontSize="15"
+                                           Opacity="0.95" />
+                                </HorizontalStackLayout>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
